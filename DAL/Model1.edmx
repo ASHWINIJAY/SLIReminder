@@ -1,0 +1,969 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PSLIModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Inventory">
+          <Key>
+            <PropertyRef Name="Category" />
+            <PropertyRef Name="ItemCode" />
+          </Key>
+          <Property Name="Category" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="ItemCode" Type="char" MaxLength="15" Nullable="false" />
+          <Property Name="Description" Type="char" MaxLength="40" />
+          <Property Name="Barcode" Type="char" MaxLength="15" />
+          <Property Name="DiscountType" Type="smallint" />
+          <Property Name="Blocked" Type="int" />
+          <Property Name="Fixed" Type="int" />
+          <Property Name="ShowQty" Type="int" />
+          <Property Name="Physical" Type="int" />
+          <Property Name="UnitSize" Type="char" MaxLength="4" />
+          <Property Name="SalesTaxType" Type="smallint" />
+          <Property Name="PurchTaxType" Type="smallint" />
+          <Property Name="GLCode" Type="char" MaxLength="7" />
+          <Property Name="AllowTax" Type="int" />
+          <Property Name="LinkWeb" Type="char" MaxLength="1" />
+          <Property Name="SalesCommision" Type="int" />
+          <Property Name="SerialItem" Type="int" />
+          <Property Name="Picture" Type="char" MaxLength="15" />
+          <Property Name="UserDefText01" Type="char" MaxLength="24" />
+          <Property Name="UserDefText02" Type="char" MaxLength="24" />
+          <Property Name="UserDefText03" Type="char" MaxLength="24" />
+          <Property Name="UserDefNum01" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="UserDefNum02" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="UserDefNum03" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="CommodityCode" Type="char" MaxLength="8" />
+          <Property Name="NettMass" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="UpdatedOn" Type="char" MaxLength="19" />
+          <Property Name="GUID" Type="char" MaxLength="32" />
+        </EntityType>
+        <EntityType Name="ReqDetail">
+          <Key>
+            <PropertyRef Name="Requisition" />
+            <PropertyRef Name="Line" />
+          </Key>
+          <Property Name="Requisition" Type="bigint" Nullable="false" />
+          <Property Name="Line" Type="int" Nullable="false" />
+          <Property Name="Originator" Type="varchar" MaxLength="50" />
+          <Property Name="Supplier" Type="varchar" MaxLength="50" />
+          <Property Name="SupplierName" Type="varchar" MaxLength="50" />
+          <Property Name="Type" Type="varchar" MaxLength="50" />
+          <Property Name="Description" Type="varchar" MaxLength="50" />
+          <Property Name="StockCode" Type="varchar" MaxLength="50" />
+          <Property Name="OrderUom" Type="nvarchar" MaxLength="50" />
+          <Property Name="Qty" Type="decimal" Precision="18" Scale="3" />
+          <Property Name="UnitPrice" Type="decimal" Precision="18" Scale="3" />
+          <Property Name="TotalPrice" Type="decimal" Precision="18" Scale="3" />
+          <Property Name="ReqnReason" Type="varchar" MaxLength="500" />
+          <Property Name="Approved" Type="bit" Nullable="false" />
+          <Property Name="ApprovedBy" Type="varchar" MaxLength="50" />
+          <Property Name="ApprovedDate" Type="datetime" />
+          <Property Name="RouteTo" Type="varchar" MaxLength="50" />
+          <Property Name="Buyer" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReqnStatus" Type="int" />
+          <Property Name="Notes" Type="varchar" MaxLength="500" />
+          <Property Name="Timestamp" Type="datetime" />
+          <Property Name="PurchaseOrder" Type="varchar" MaxLength="50" />
+          <Property Name="PurchaseOrderLine" Type="int" />
+          <Property Name="Taxable" Type="bit" Nullable="false" />
+          <Property Name="LineDiscPercent" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="LineDiscValue" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="ReqnDate" Type="datetime" />
+          <Property Name="CreationDateTime" Type="datetime" />
+          <Property Name="CreationUser" Type="varchar" MaxLength="50" />
+          <Property Name="LastUpdateUser" Type="varchar" MaxLength="50" />
+          <Property Name="LastUpdateDateTime" Type="datetime" />
+          <Property Name="OrderMasterID" Type="int" />
+          <Property Name="Authorised" Type="bit" Nullable="false" />
+          <Property Name="AuthorisedBy" Type="varchar" MaxLength="50" />
+          <Property Name="AuthorisedDate" Type="datetime" />
+          <Property Name="Routed" Type="bit" Nullable="false" />
+          <Property Name="Decline" Type="bit" Nullable="false" />
+          <Property Name="DeclineBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="DeclineTime" Type="datetime" />
+          <Property Name="Company" Type="nchar" MaxLength="10" />
+          <Property Name="LinkFiles" Type="nvarchar" MaxLength="500" />
+          <Property Name="Currency" Type="nchar" MaxLength="10" />
+          <Property Name="LocalValue" Type="decimal" Precision="18" Scale="3" />
+          <Property Name="Flag" Type="bigint" />
+          <Property Name="DueDate" Type="date" />
+          <Property Name="JobNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="BuyerDocument" Type="varbinary(max)" />
+          <Property Name="BuyerDocLinkedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="QuoteDocument" Type="varbinary(max)" />
+          <Property Name="Archive" Type="bit" />
+          <Property Name="ArchivedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="ArchivedTime" Type="datetime" />
+          <Property Name="PoDocument" Type="varbinary(max)" />
+          <Property Name="POLinkedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="POLinkedDate" Type="datetime" />
+          <Property Name="DeclineReason" Type="nvarchar" MaxLength="500" />
+          <Property Name="WebLink" Type="nvarchar" MaxLength="100" />
+          <Property Name="LinkValid" Type="bit" />
+          <Property Name="ReqnStatusDesc" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReqnOverallStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="ReceivedDate" Type="datetime" />
+          <Property Name="ExpectedDeliveryDate" Type="datetime" />
+          <Property Name="Canceled" Type="bit" />
+          <Property Name="CanceledBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="CanceledDateTime" Type="datetime" />
+          <Property Name="Holder" Type="nvarchar" MaxLength="50" />
+          <Property Name="Approved2" Type="bit" />
+          <Property Name="Approved2By" Type="nvarchar" MaxLength="50" />
+          <Property Name="Approved2DateTime" Type="datetime" />
+        </EntityType>
+        <EntityType Name="ReqMaster">
+          <Key>
+            <PropertyRef Name="Requisition" />
+          </Key>
+          <Property Name="Requisition" Type="bigint" Nullable="false" />
+          <Property Name="JobNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="Originator" Type="varchar" MaxLength="50" />
+          <Property Name="ReqnRaisedDate" Type="datetime" />
+          <Property Name="ReqnStatus" Type="int" />
+          <Property Name="ReqnValue" Type="decimal" Precision="14" Scale="2" />
+          <Property Name="Supplier" Type="varchar" MaxLength="50" />
+          <Property Name="ReqnReadyDate" Type="datetime" />
+          <Property Name="Note" Type="varchar" MaxLength="500" />
+          <Property Name="CreationDateTime" Type="datetime" />
+          <Property Name="CreationUser" Type="varchar" MaxLength="50" />
+          <Property Name="LastUpdateUser" Type="varchar" MaxLength="50" />
+          <Property Name="LastUpdateDateTime" Type="datetime" />
+          <Property Name="FolderPath" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="SupplierMaster">
+          <Key>
+            <PropertyRef Name="Category" />
+            <PropertyRef Name="SupplCode" />
+          </Key>
+          <Property Name="Category" Type="smallint" Nullable="false" />
+          <Property Name="SupplCode" Type="char" MaxLength="6" Nullable="false" />
+          <Property Name="SupplDesc" Type="char" MaxLength="40" />
+          <Property Name="BalanceThis01" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis02" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis03" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis04" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis05" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis06" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis07" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis08" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis09" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis10" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis11" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis12" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis13" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast01" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast02" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast03" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast04" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast05" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast06" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast07" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast08" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast09" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast10" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast11" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast12" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast13" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis01" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis02" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis03" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis04" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis05" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis06" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis07" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis08" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis09" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis10" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis11" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis12" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis13" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast01" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast02" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast03" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast04" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast05" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast06" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast07" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast08" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast09" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast10" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast11" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast12" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast13" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="PostAddress01" Type="char" MaxLength="30" />
+          <Property Name="PostAddress02" Type="char" MaxLength="30" />
+          <Property Name="PostAddress03" Type="char" MaxLength="30" />
+          <Property Name="PostAddress04" Type="char" MaxLength="30" />
+          <Property Name="PostAddress05" Type="char" MaxLength="30" />
+          <Property Name="TaxCode" Type="smallint" />
+          <Property Name="ExemptRef" Type="char" MaxLength="16" />
+          <Property Name="SettlementTerms" Type="smallint" />
+          <Property Name="PaymentTerms" Type="smallint" />
+          <Property Name="LastCrDate" Type="date" />
+          <Property Name="LastCrAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Blocked" Type="int" />
+          <Property Name="OpenItem" Type="bit" />
+          <Property Name="OverRideTax" Type="int" />
+          <Property Name="MonthOrDay" Type="bit" />
+          <Property Name="IncExc" Type="char" MaxLength="1" />
+          <Property Name="CountryCode" Type="char" MaxLength="3" />
+          <Property Name="CurrencyCode" Type="smallint" />
+          <Property Name="CreditLimit" Type="int" />
+          <Property Name="Contact" Type="char" MaxLength="16" />
+          <Property Name="Telephone" Type="char" MaxLength="16" />
+          <Property Name="Cellphone" Type="char" MaxLength="16" />
+          <Property Name="Fax" Type="char" MaxLength="16" />
+          <Property Name="DelAddress01" Type="char" MaxLength="30" />
+          <Property Name="DelAddress02" Type="char" MaxLength="30" />
+          <Property Name="DelAddress03" Type="char" MaxLength="30" />
+          <Property Name="DelAddress04" Type="char" MaxLength="30" />
+          <Property Name="DelAddress05" Type="char" MaxLength="30" />
+          <Property Name="CurrBalanceThis01" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis02" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis03" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis04" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis05" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis06" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis07" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis08" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis09" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis10" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis11" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis12" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis13" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast01" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast02" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast03" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast04" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast05" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast06" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast07" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast08" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast09" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast10" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast11" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast12" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast13" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="UserDefined01" Type="char" MaxLength="16" />
+          <Property Name="UserDefined02" Type="char" MaxLength="16" />
+          <Property Name="UserDefined03" Type="char" MaxLength="16" />
+          <Property Name="UserDefined04" Type="char" MaxLength="16" />
+          <Property Name="UserDefined05" Type="char" MaxLength="16" />
+          <Property Name="Ageing01" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Ageing02" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Ageing03" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Ageing04" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Ageing05" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="UseAgedMessages" Type="smallint" />
+          <Property Name="Email" Type="char" MaxLength="50" />
+          <Property Name="StatPrintorEmail" Type="smallint" />
+          <Property Name="DocPrintorEmail" Type="smallint" />
+          <Property Name="Freight01" Type="char" MaxLength="10" />
+          <Property Name="Ship" Type="char" MaxLength="16" />
+          <Property Name="Password" Type="char" MaxLength="8" />
+          <Property Name="Link1099" Type="char" MaxLength="1" />
+          <Property Name="DefaultContraAccount" Type="char" MaxLength="7" />
+          <Property Name="UpdatedOn" Type="char" MaxLength="19" />
+          <Property Name="Spare" Type="char" MaxLength="12" />
+          <Property Name="CreateDate" Type="date" />
+          <Property Name="SoleProprietor" Type="char" MaxLength="1" />
+          <Property Name="SupName" Type="char" MaxLength="50" />
+          <Property Name="SupSurname" Type="char" MaxLength="50" />
+          <Property Name="SupID" Type="char" MaxLength="20" />
+          <Property Name="BankName" Type="char" MaxLength="50" />
+          <Property Name="BankType" Type="smallint" />
+          <Property Name="BankBranch" Type="char" MaxLength="10" />
+          <Property Name="BankAccNumber" Type="char" MaxLength="20" />
+          <Property Name="GUID" Type="char" MaxLength="32" />
+          <Property Name="BankAccRelation" Type="smallint" />
+          <Property Name="ThirdPartyID" Type="char" MaxLength="20" />
+          <Property Name="PassportNumber" Type="char" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="Username" />
+          </Key>
+          <Property Name="Username" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="100" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Lastname" Type="nvarchar" MaxLength="50" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" />
+          <Property Name="Roles" Type="nvarchar" MaxLength="50" />
+          <Property Name="Mobile" Type="nvarchar" MaxLength="50" />
+          <Property Name="Active" Type="char" MaxLength="1" />
+          <Property Name="CreatedDate" Type="datetime" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'PSLI.dbo.vw_Remainder' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vw_Remainder">
+          <Key>
+            <PropertyRef Name="Status" />
+          </Key>
+          <Property Name="Status" Type="varchar" MaxLength="12" Nullable="false" />
+          <Property Name="WebLink" Type="nvarchar" MaxLength="100" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityContainer Name="PSLIModelStoreContainer">
+          <EntitySet Name="Inventory" EntityType="Self.Inventory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReqDetail" EntityType="Self.ReqDetail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ReqMaster" EntityType="Self.ReqMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SupplierMaster" EntityType="Self.SupplierMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="vw_Remainder" EntityType="Self.vw_Remainder" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vw_Remainder].[Status] AS [Status], 
+    [vw_Remainder].[WebLink] AS [WebLink], 
+    [vw_Remainder].[Email] AS [Email], 
+    [vw_Remainder].[FirstName] AS [FirstName]
+    FROM [dbo].[vw_Remainder] AS [vw_Remainder]</DefiningQuery>
+          </EntitySet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PSLIModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="Username" />
+          </Key>
+          <Property Name="Username" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Lastname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Roles" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Mobile" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Active" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityContainer Name="PSLIEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Users" EntityType="Self.User" />
+          <EntitySet Name="Inventories" EntityType="PSLIModel.Inventory" />
+          <EntitySet Name="ReqMasters" EntityType="PSLIModel.ReqMaster" />
+          <EntitySet Name="SupplierMasters" EntityType="PSLIModel.SupplierMaster" />
+          <EntitySet Name="ReqDetails" EntityType="PSLIModel.ReqDetail" />
+          <EntitySet Name="vw_Remainder" EntityType="PSLIModel.vw_Remainder" />
+        </EntityContainer>
+        <EntityType Name="Inventory">
+          <Key>
+            <PropertyRef Name="Category" />
+            <PropertyRef Name="ItemCode" />
+          </Key>
+          <Property Name="Category" Type="String" Nullable="false" MaxLength="3" FixedLength="true" Unicode="false" />
+          <Property Name="ItemCode" Type="String" Nullable="false" MaxLength="15" FixedLength="true" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="40" FixedLength="true" Unicode="false" />
+          <Property Name="Barcode" Type="String" MaxLength="15" FixedLength="true" Unicode="false" />
+          <Property Name="DiscountType" Type="Int16" />
+          <Property Name="Blocked" Type="Int32" />
+          <Property Name="Fixed" Type="Int32" />
+          <Property Name="ShowQty" Type="Int32" />
+          <Property Name="Physical" Type="Int32" />
+          <Property Name="UnitSize" Type="String" MaxLength="4" FixedLength="true" Unicode="false" />
+          <Property Name="SalesTaxType" Type="Int16" />
+          <Property Name="PurchTaxType" Type="Int16" />
+          <Property Name="GLCode" Type="String" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="AllowTax" Type="Int32" />
+          <Property Name="LinkWeb" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="SalesCommision" Type="Int32" />
+          <Property Name="SerialItem" Type="Int32" />
+          <Property Name="Picture" Type="String" MaxLength="15" FixedLength="true" Unicode="false" />
+          <Property Name="UserDefText01" Type="String" MaxLength="24" FixedLength="true" Unicode="false" />
+          <Property Name="UserDefText02" Type="String" MaxLength="24" FixedLength="true" Unicode="false" />
+          <Property Name="UserDefText03" Type="String" MaxLength="24" FixedLength="true" Unicode="false" />
+          <Property Name="UserDefNum01" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="UserDefNum02" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="UserDefNum03" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="CommodityCode" Type="String" MaxLength="8" FixedLength="true" Unicode="false" />
+          <Property Name="NettMass" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="UpdatedOn" Type="String" MaxLength="19" FixedLength="true" Unicode="false" />
+          <Property Name="GUID" Type="String" MaxLength="32" FixedLength="true" Unicode="false" />
+        </EntityType>
+        <EntityType Name="ReqMaster">
+          <Key>
+            <PropertyRef Name="Requisition" />
+          </Key>
+          <Property Name="Requisition" Type="Int64" Nullable="false" />
+          <Property Name="JobNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Originator" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ReqnRaisedDate" Type="DateTime" Precision="3" />
+          <Property Name="ReqnStatus" Type="Int32" />
+          <Property Name="ReqnValue" Type="Decimal" Precision="14" Scale="2" />
+          <Property Name="Supplier" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ReqnReadyDate" Type="DateTime" Precision="3" />
+          <Property Name="Note" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="CreationDateTime" Type="DateTime" Precision="3" />
+          <Property Name="CreationUser" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LastUpdateUser" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LastUpdateDateTime" Type="DateTime" Precision="3" />
+          <Property Name="FolderPath" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="SupplierMaster">
+          <Key>
+            <PropertyRef Name="Category" />
+            <PropertyRef Name="SupplCode" />
+          </Key>
+          <Property Name="Category" Type="Int16" Nullable="false" />
+          <Property Name="SupplCode" Type="String" Nullable="false" MaxLength="6" FixedLength="true" Unicode="false" />
+          <Property Name="SupplDesc" Type="String" MaxLength="40" FixedLength="true" Unicode="false" />
+          <Property Name="BalanceThis01" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis02" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis03" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis04" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis05" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis06" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis07" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis08" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis09" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis10" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis11" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis12" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceThis13" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast01" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast02" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast03" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast04" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast05" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast06" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast07" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast08" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast09" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast10" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast11" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast12" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BalanceLast13" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis01" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis02" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis03" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis04" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis05" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis06" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis07" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis08" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis09" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis10" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis11" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis12" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesThis13" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast01" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast02" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast03" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast04" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast05" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast06" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast07" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast08" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast09" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast10" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast11" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast12" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="SalesLast13" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="PostAddress01" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="PostAddress02" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="PostAddress03" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="PostAddress04" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="PostAddress05" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="TaxCode" Type="Int16" />
+          <Property Name="ExemptRef" Type="String" MaxLength="16" FixedLength="true" Unicode="false" />
+          <Property Name="SettlementTerms" Type="Int16" />
+          <Property Name="PaymentTerms" Type="Int16" />
+          <Property Name="LastCrDate" Type="DateTime" Precision="0" />
+          <Property Name="LastCrAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Blocked" Type="Int32" />
+          <Property Name="OpenItem" Type="Boolean" />
+          <Property Name="OverRideTax" Type="Int32" />
+          <Property Name="MonthOrDay" Type="Boolean" />
+          <Property Name="IncExc" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="CountryCode" Type="String" MaxLength="3" FixedLength="true" Unicode="false" />
+          <Property Name="CurrencyCode" Type="Int16" />
+          <Property Name="CreditLimit" Type="Int32" />
+          <Property Name="Contact" Type="String" MaxLength="16" FixedLength="true" Unicode="false" />
+          <Property Name="Telephone" Type="String" MaxLength="16" FixedLength="true" Unicode="false" />
+          <Property Name="Cellphone" Type="String" MaxLength="16" FixedLength="true" Unicode="false" />
+          <Property Name="Fax" Type="String" MaxLength="16" FixedLength="true" Unicode="false" />
+          <Property Name="DelAddress01" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="DelAddress02" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="DelAddress03" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="DelAddress04" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="DelAddress05" Type="String" MaxLength="30" FixedLength="true" Unicode="false" />
+          <Property Name="CurrBalanceThis01" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis02" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis03" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis04" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis05" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis06" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis07" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis08" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis09" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis10" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis11" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis12" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceThis13" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast01" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast02" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast03" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast04" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast05" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast06" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast07" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast08" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast09" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast10" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast11" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast12" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="CurrBalanceLast13" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="UserDefined01" Type="String" MaxLength="16" FixedLength="true" Unicode="false" />
+          <Property Name="UserDefined02" Type="String" MaxLength="16" FixedLength="true" Unicode="false" />
+          <Property Name="UserDefined03" Type="String" MaxLength="16" FixedLength="true" Unicode="false" />
+          <Property Name="UserDefined04" Type="String" MaxLength="16" FixedLength="true" Unicode="false" />
+          <Property Name="UserDefined05" Type="String" MaxLength="16" FixedLength="true" Unicode="false" />
+          <Property Name="Ageing01" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Ageing02" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Ageing03" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Ageing04" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Ageing05" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="UseAgedMessages" Type="Int16" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="true" Unicode="false" />
+          <Property Name="StatPrintorEmail" Type="Int16" />
+          <Property Name="DocPrintorEmail" Type="Int16" />
+          <Property Name="Freight01" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="Ship" Type="String" MaxLength="16" FixedLength="true" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="8" FixedLength="true" Unicode="false" />
+          <Property Name="Link1099" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="DefaultContraAccount" Type="String" MaxLength="7" FixedLength="true" Unicode="false" />
+          <Property Name="UpdatedOn" Type="String" MaxLength="19" FixedLength="true" Unicode="false" />
+          <Property Name="Spare" Type="String" MaxLength="12" FixedLength="true" Unicode="false" />
+          <Property Name="CreateDate" Type="DateTime" Precision="0" />
+          <Property Name="SoleProprietor" Type="String" MaxLength="1" FixedLength="true" Unicode="false" />
+          <Property Name="SupName" Type="String" MaxLength="50" FixedLength="true" Unicode="false" />
+          <Property Name="SupSurname" Type="String" MaxLength="50" FixedLength="true" Unicode="false" />
+          <Property Name="SupID" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+          <Property Name="BankName" Type="String" MaxLength="50" FixedLength="true" Unicode="false" />
+          <Property Name="BankType" Type="Int16" />
+          <Property Name="BankBranch" Type="String" MaxLength="10" FixedLength="true" Unicode="false" />
+          <Property Name="BankAccNumber" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+          <Property Name="GUID" Type="String" MaxLength="32" FixedLength="true" Unicode="false" />
+          <Property Name="BankAccRelation" Type="Int16" />
+          <Property Name="ThirdPartyID" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+          <Property Name="PassportNumber" Type="String" MaxLength="20" FixedLength="true" Unicode="false" />
+        </EntityType>
+        <EntityType Name="ReqDetail">
+          <Key>
+            <PropertyRef Name="Requisition" />
+            <PropertyRef Name="Line" />
+          </Key>
+          <Property Name="Requisition" Type="Int64" Nullable="false" />
+          <Property Name="Line" Type="Int32" Nullable="false" />
+          <Property Name="Originator" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Supplier" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SupplierName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="StockCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="OrderUom" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Qty" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="UnitPrice" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="TotalPrice" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="ReqnReason" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Approved" Type="Boolean" Nullable="false" />
+          <Property Name="ApprovedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ApprovedDate" Type="DateTime" Precision="3" />
+          <Property Name="RouteTo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Buyer" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReqnStatus" Type="Int32" />
+          <Property Name="Notes" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="Timestamp" Type="DateTime" Precision="3" />
+          <Property Name="PurchaseOrder" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="PurchaseOrderLine" Type="Int32" />
+          <Property Name="Taxable" Type="Boolean" Nullable="false" />
+          <Property Name="LineDiscPercent" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="LineDiscValue" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="ReqnDate" Type="DateTime" Precision="3" />
+          <Property Name="CreationDateTime" Type="DateTime" Precision="3" />
+          <Property Name="CreationUser" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LastUpdateUser" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LastUpdateDateTime" Type="DateTime" Precision="3" />
+          <Property Name="OrderMasterID" Type="Int32" />
+          <Property Name="Authorised" Type="Boolean" Nullable="false" />
+          <Property Name="AuthorisedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="AuthorisedDate" Type="DateTime" Precision="3" />
+          <Property Name="Routed" Type="Boolean" Nullable="false" />
+          <Property Name="Decline" Type="Boolean" Nullable="false" />
+          <Property Name="DeclineBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DeclineTime" Type="DateTime" Precision="3" />
+          <Property Name="Company" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="LinkFiles" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Currency" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="LocalValue" Type="Decimal" Precision="18" Scale="3" />
+          <Property Name="Flag" Type="Int64" />
+          <Property Name="DueDate" Type="DateTime" Precision="0" />
+          <Property Name="JobNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Holder" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Approved2" Type="Boolean" />
+          <Property Name="Approved2By" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Approved2DateTime" Type="DateTime" Precision="3" />
+          <Property Name="Canceled" Type="Boolean" />
+          <Property Name="CanceledBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CanceledDateTime" Type="DateTime" Precision="3" />
+          <Property Name="WebLink" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LinkValid" Type="Boolean" />
+          <Property Name="ReqnStatusDesc" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReqnOverallStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ReceivedDate" Type="DateTime" Precision="3" />
+          <Property Name="ExpectedDeliveryDate" Type="DateTime" Precision="3" />
+          <Property Name="DeclineReason" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Archive" Type="Boolean" />
+          <Property Name="ArchivedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ArchivedTime" Type="DateTime" Precision="3" />
+          <Property Name="PoDocument" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="POLinkedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="POLinkedDate" Type="DateTime" Precision="3" />
+          <Property Name="QuoteDocument" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="BuyerDocument" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="BuyerDocLinkedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vw_Remainder">
+          <Key>
+            <PropertyRef Name="Status" />
+          </Key>
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="WebLink" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PSLIModelStoreContainer" CdmEntityContainer="PSLIEntities">
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="PSLIModel.User">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="Lastname" ColumnName="Lastname" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Roles" ColumnName="Roles" />
+                <ScalarProperty Name="Mobile" ColumnName="Mobile" />
+                <ScalarProperty Name="Active" ColumnName="Active" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Inventories">
+            <EntityTypeMapping TypeName="PSLIModel.Inventory">
+              <MappingFragment StoreEntitySet="Inventory">
+                <ScalarProperty Name="GUID" ColumnName="GUID" />
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="NettMass" ColumnName="NettMass" />
+                <ScalarProperty Name="CommodityCode" ColumnName="CommodityCode" />
+                <ScalarProperty Name="UserDefNum03" ColumnName="UserDefNum03" />
+                <ScalarProperty Name="UserDefNum02" ColumnName="UserDefNum02" />
+                <ScalarProperty Name="UserDefNum01" ColumnName="UserDefNum01" />
+                <ScalarProperty Name="UserDefText03" ColumnName="UserDefText03" />
+                <ScalarProperty Name="UserDefText02" ColumnName="UserDefText02" />
+                <ScalarProperty Name="UserDefText01" ColumnName="UserDefText01" />
+                <ScalarProperty Name="Picture" ColumnName="Picture" />
+                <ScalarProperty Name="SerialItem" ColumnName="SerialItem" />
+                <ScalarProperty Name="SalesCommision" ColumnName="SalesCommision" />
+                <ScalarProperty Name="LinkWeb" ColumnName="LinkWeb" />
+                <ScalarProperty Name="AllowTax" ColumnName="AllowTax" />
+                <ScalarProperty Name="GLCode" ColumnName="GLCode" />
+                <ScalarProperty Name="PurchTaxType" ColumnName="PurchTaxType" />
+                <ScalarProperty Name="SalesTaxType" ColumnName="SalesTaxType" />
+                <ScalarProperty Name="UnitSize" ColumnName="UnitSize" />
+                <ScalarProperty Name="Physical" ColumnName="Physical" />
+                <ScalarProperty Name="ShowQty" ColumnName="ShowQty" />
+                <ScalarProperty Name="Fixed" ColumnName="Fixed" />
+                <ScalarProperty Name="Blocked" ColumnName="Blocked" />
+                <ScalarProperty Name="DiscountType" ColumnName="DiscountType" />
+                <ScalarProperty Name="Barcode" ColumnName="Barcode" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="ItemCode" ColumnName="ItemCode" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReqMasters">
+            <EntityTypeMapping TypeName="PSLIModel.ReqMaster">
+              <MappingFragment StoreEntitySet="ReqMaster">
+                <ScalarProperty Name="FolderPath" ColumnName="FolderPath" />
+                <ScalarProperty Name="LastUpdateDateTime" ColumnName="LastUpdateDateTime" />
+                <ScalarProperty Name="LastUpdateUser" ColumnName="LastUpdateUser" />
+                <ScalarProperty Name="CreationUser" ColumnName="CreationUser" />
+                <ScalarProperty Name="CreationDateTime" ColumnName="CreationDateTime" />
+                <ScalarProperty Name="Note" ColumnName="Note" />
+                <ScalarProperty Name="ReqnReadyDate" ColumnName="ReqnReadyDate" />
+                <ScalarProperty Name="Supplier" ColumnName="Supplier" />
+                <ScalarProperty Name="ReqnValue" ColumnName="ReqnValue" />
+                <ScalarProperty Name="ReqnStatus" ColumnName="ReqnStatus" />
+                <ScalarProperty Name="ReqnRaisedDate" ColumnName="ReqnRaisedDate" />
+                <ScalarProperty Name="Originator" ColumnName="Originator" />
+                <ScalarProperty Name="JobNo" ColumnName="JobNo" />
+                <ScalarProperty Name="Requisition" ColumnName="Requisition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SupplierMasters">
+            <EntityTypeMapping TypeName="PSLIModel.SupplierMaster">
+              <MappingFragment StoreEntitySet="SupplierMaster">
+                <ScalarProperty Name="PassportNumber" ColumnName="PassportNumber" />
+                <ScalarProperty Name="ThirdPartyID" ColumnName="ThirdPartyID" />
+                <ScalarProperty Name="BankAccRelation" ColumnName="BankAccRelation" />
+                <ScalarProperty Name="GUID" ColumnName="GUID" />
+                <ScalarProperty Name="BankAccNumber" ColumnName="BankAccNumber" />
+                <ScalarProperty Name="BankBranch" ColumnName="BankBranch" />
+                <ScalarProperty Name="BankType" ColumnName="BankType" />
+                <ScalarProperty Name="BankName" ColumnName="BankName" />
+                <ScalarProperty Name="SupID" ColumnName="SupID" />
+                <ScalarProperty Name="SupSurname" ColumnName="SupSurname" />
+                <ScalarProperty Name="SupName" ColumnName="SupName" />
+                <ScalarProperty Name="SoleProprietor" ColumnName="SoleProprietor" />
+                <ScalarProperty Name="CreateDate" ColumnName="CreateDate" />
+                <ScalarProperty Name="Spare" ColumnName="Spare" />
+                <ScalarProperty Name="UpdatedOn" ColumnName="UpdatedOn" />
+                <ScalarProperty Name="DefaultContraAccount" ColumnName="DefaultContraAccount" />
+                <ScalarProperty Name="Link1099" ColumnName="Link1099" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Ship" ColumnName="Ship" />
+                <ScalarProperty Name="Freight01" ColumnName="Freight01" />
+                <ScalarProperty Name="DocPrintorEmail" ColumnName="DocPrintorEmail" />
+                <ScalarProperty Name="StatPrintorEmail" ColumnName="StatPrintorEmail" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="UseAgedMessages" ColumnName="UseAgedMessages" />
+                <ScalarProperty Name="Ageing05" ColumnName="Ageing05" />
+                <ScalarProperty Name="Ageing04" ColumnName="Ageing04" />
+                <ScalarProperty Name="Ageing03" ColumnName="Ageing03" />
+                <ScalarProperty Name="Ageing02" ColumnName="Ageing02" />
+                <ScalarProperty Name="Ageing01" ColumnName="Ageing01" />
+                <ScalarProperty Name="UserDefined05" ColumnName="UserDefined05" />
+                <ScalarProperty Name="UserDefined04" ColumnName="UserDefined04" />
+                <ScalarProperty Name="UserDefined03" ColumnName="UserDefined03" />
+                <ScalarProperty Name="UserDefined02" ColumnName="UserDefined02" />
+                <ScalarProperty Name="UserDefined01" ColumnName="UserDefined01" />
+                <ScalarProperty Name="CurrBalanceLast13" ColumnName="CurrBalanceLast13" />
+                <ScalarProperty Name="CurrBalanceLast12" ColumnName="CurrBalanceLast12" />
+                <ScalarProperty Name="CurrBalanceLast11" ColumnName="CurrBalanceLast11" />
+                <ScalarProperty Name="CurrBalanceLast10" ColumnName="CurrBalanceLast10" />
+                <ScalarProperty Name="CurrBalanceLast09" ColumnName="CurrBalanceLast09" />
+                <ScalarProperty Name="CurrBalanceLast08" ColumnName="CurrBalanceLast08" />
+                <ScalarProperty Name="CurrBalanceLast07" ColumnName="CurrBalanceLast07" />
+                <ScalarProperty Name="CurrBalanceLast06" ColumnName="CurrBalanceLast06" />
+                <ScalarProperty Name="CurrBalanceLast05" ColumnName="CurrBalanceLast05" />
+                <ScalarProperty Name="CurrBalanceLast04" ColumnName="CurrBalanceLast04" />
+                <ScalarProperty Name="CurrBalanceLast03" ColumnName="CurrBalanceLast03" />
+                <ScalarProperty Name="CurrBalanceLast02" ColumnName="CurrBalanceLast02" />
+                <ScalarProperty Name="CurrBalanceLast01" ColumnName="CurrBalanceLast01" />
+                <ScalarProperty Name="CurrBalanceThis13" ColumnName="CurrBalanceThis13" />
+                <ScalarProperty Name="CurrBalanceThis12" ColumnName="CurrBalanceThis12" />
+                <ScalarProperty Name="CurrBalanceThis11" ColumnName="CurrBalanceThis11" />
+                <ScalarProperty Name="CurrBalanceThis10" ColumnName="CurrBalanceThis10" />
+                <ScalarProperty Name="CurrBalanceThis09" ColumnName="CurrBalanceThis09" />
+                <ScalarProperty Name="CurrBalanceThis08" ColumnName="CurrBalanceThis08" />
+                <ScalarProperty Name="CurrBalanceThis07" ColumnName="CurrBalanceThis07" />
+                <ScalarProperty Name="CurrBalanceThis06" ColumnName="CurrBalanceThis06" />
+                <ScalarProperty Name="CurrBalanceThis05" ColumnName="CurrBalanceThis05" />
+                <ScalarProperty Name="CurrBalanceThis04" ColumnName="CurrBalanceThis04" />
+                <ScalarProperty Name="CurrBalanceThis03" ColumnName="CurrBalanceThis03" />
+                <ScalarProperty Name="CurrBalanceThis02" ColumnName="CurrBalanceThis02" />
+                <ScalarProperty Name="CurrBalanceThis01" ColumnName="CurrBalanceThis01" />
+                <ScalarProperty Name="DelAddress05" ColumnName="DelAddress05" />
+                <ScalarProperty Name="DelAddress04" ColumnName="DelAddress04" />
+                <ScalarProperty Name="DelAddress03" ColumnName="DelAddress03" />
+                <ScalarProperty Name="DelAddress02" ColumnName="DelAddress02" />
+                <ScalarProperty Name="DelAddress01" ColumnName="DelAddress01" />
+                <ScalarProperty Name="Fax" ColumnName="Fax" />
+                <ScalarProperty Name="Cellphone" ColumnName="Cellphone" />
+                <ScalarProperty Name="Telephone" ColumnName="Telephone" />
+                <ScalarProperty Name="Contact" ColumnName="Contact" />
+                <ScalarProperty Name="CreditLimit" ColumnName="CreditLimit" />
+                <ScalarProperty Name="CurrencyCode" ColumnName="CurrencyCode" />
+                <ScalarProperty Name="CountryCode" ColumnName="CountryCode" />
+                <ScalarProperty Name="IncExc" ColumnName="IncExc" />
+                <ScalarProperty Name="MonthOrDay" ColumnName="MonthOrDay" />
+                <ScalarProperty Name="OverRideTax" ColumnName="OverRideTax" />
+                <ScalarProperty Name="OpenItem" ColumnName="OpenItem" />
+                <ScalarProperty Name="Blocked" ColumnName="Blocked" />
+                <ScalarProperty Name="LastCrAmount" ColumnName="LastCrAmount" />
+                <ScalarProperty Name="LastCrDate" ColumnName="LastCrDate" />
+                <ScalarProperty Name="PaymentTerms" ColumnName="PaymentTerms" />
+                <ScalarProperty Name="SettlementTerms" ColumnName="SettlementTerms" />
+                <ScalarProperty Name="ExemptRef" ColumnName="ExemptRef" />
+                <ScalarProperty Name="TaxCode" ColumnName="TaxCode" />
+                <ScalarProperty Name="PostAddress05" ColumnName="PostAddress05" />
+                <ScalarProperty Name="PostAddress04" ColumnName="PostAddress04" />
+                <ScalarProperty Name="PostAddress03" ColumnName="PostAddress03" />
+                <ScalarProperty Name="PostAddress02" ColumnName="PostAddress02" />
+                <ScalarProperty Name="PostAddress01" ColumnName="PostAddress01" />
+                <ScalarProperty Name="SalesLast13" ColumnName="SalesLast13" />
+                <ScalarProperty Name="SalesLast12" ColumnName="SalesLast12" />
+                <ScalarProperty Name="SalesLast11" ColumnName="SalesLast11" />
+                <ScalarProperty Name="SalesLast10" ColumnName="SalesLast10" />
+                <ScalarProperty Name="SalesLast09" ColumnName="SalesLast09" />
+                <ScalarProperty Name="SalesLast08" ColumnName="SalesLast08" />
+                <ScalarProperty Name="SalesLast07" ColumnName="SalesLast07" />
+                <ScalarProperty Name="SalesLast06" ColumnName="SalesLast06" />
+                <ScalarProperty Name="SalesLast05" ColumnName="SalesLast05" />
+                <ScalarProperty Name="SalesLast04" ColumnName="SalesLast04" />
+                <ScalarProperty Name="SalesLast03" ColumnName="SalesLast03" />
+                <ScalarProperty Name="SalesLast02" ColumnName="SalesLast02" />
+                <ScalarProperty Name="SalesLast01" ColumnName="SalesLast01" />
+                <ScalarProperty Name="SalesThis13" ColumnName="SalesThis13" />
+                <ScalarProperty Name="SalesThis12" ColumnName="SalesThis12" />
+                <ScalarProperty Name="SalesThis11" ColumnName="SalesThis11" />
+                <ScalarProperty Name="SalesThis10" ColumnName="SalesThis10" />
+                <ScalarProperty Name="SalesThis09" ColumnName="SalesThis09" />
+                <ScalarProperty Name="SalesThis08" ColumnName="SalesThis08" />
+                <ScalarProperty Name="SalesThis07" ColumnName="SalesThis07" />
+                <ScalarProperty Name="SalesThis06" ColumnName="SalesThis06" />
+                <ScalarProperty Name="SalesThis05" ColumnName="SalesThis05" />
+                <ScalarProperty Name="SalesThis04" ColumnName="SalesThis04" />
+                <ScalarProperty Name="SalesThis03" ColumnName="SalesThis03" />
+                <ScalarProperty Name="SalesThis02" ColumnName="SalesThis02" />
+                <ScalarProperty Name="SalesThis01" ColumnName="SalesThis01" />
+                <ScalarProperty Name="BalanceLast13" ColumnName="BalanceLast13" />
+                <ScalarProperty Name="BalanceLast12" ColumnName="BalanceLast12" />
+                <ScalarProperty Name="BalanceLast11" ColumnName="BalanceLast11" />
+                <ScalarProperty Name="BalanceLast10" ColumnName="BalanceLast10" />
+                <ScalarProperty Name="BalanceLast09" ColumnName="BalanceLast09" />
+                <ScalarProperty Name="BalanceLast08" ColumnName="BalanceLast08" />
+                <ScalarProperty Name="BalanceLast07" ColumnName="BalanceLast07" />
+                <ScalarProperty Name="BalanceLast06" ColumnName="BalanceLast06" />
+                <ScalarProperty Name="BalanceLast05" ColumnName="BalanceLast05" />
+                <ScalarProperty Name="BalanceLast04" ColumnName="BalanceLast04" />
+                <ScalarProperty Name="BalanceLast03" ColumnName="BalanceLast03" />
+                <ScalarProperty Name="BalanceLast02" ColumnName="BalanceLast02" />
+                <ScalarProperty Name="BalanceLast01" ColumnName="BalanceLast01" />
+                <ScalarProperty Name="BalanceThis13" ColumnName="BalanceThis13" />
+                <ScalarProperty Name="BalanceThis12" ColumnName="BalanceThis12" />
+                <ScalarProperty Name="BalanceThis11" ColumnName="BalanceThis11" />
+                <ScalarProperty Name="BalanceThis10" ColumnName="BalanceThis10" />
+                <ScalarProperty Name="BalanceThis09" ColumnName="BalanceThis09" />
+                <ScalarProperty Name="BalanceThis08" ColumnName="BalanceThis08" />
+                <ScalarProperty Name="BalanceThis07" ColumnName="BalanceThis07" />
+                <ScalarProperty Name="BalanceThis06" ColumnName="BalanceThis06" />
+                <ScalarProperty Name="BalanceThis05" ColumnName="BalanceThis05" />
+                <ScalarProperty Name="BalanceThis04" ColumnName="BalanceThis04" />
+                <ScalarProperty Name="BalanceThis03" ColumnName="BalanceThis03" />
+                <ScalarProperty Name="BalanceThis02" ColumnName="BalanceThis02" />
+                <ScalarProperty Name="BalanceThis01" ColumnName="BalanceThis01" />
+                <ScalarProperty Name="SupplDesc" ColumnName="SupplDesc" />
+                <ScalarProperty Name="SupplCode" ColumnName="SupplCode" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ReqDetails">
+            <EntityTypeMapping TypeName="PSLIModel.ReqDetail">
+              <MappingFragment StoreEntitySet="ReqDetail">
+                <ScalarProperty Name="BuyerDocLinkedBy" ColumnName="BuyerDocLinkedBy" />
+                <ScalarProperty Name="BuyerDocument" ColumnName="BuyerDocument" />
+                <ScalarProperty Name="QuoteDocument" ColumnName="QuoteDocument" />
+                <ScalarProperty Name="POLinkedDate" ColumnName="POLinkedDate" />
+                <ScalarProperty Name="POLinkedBy" ColumnName="POLinkedBy" />
+                <ScalarProperty Name="PoDocument" ColumnName="PoDocument" />
+                <ScalarProperty Name="ArchivedTime" ColumnName="ArchivedTime" />
+                <ScalarProperty Name="ArchivedBy" ColumnName="ArchivedBy" />
+                <ScalarProperty Name="Archive" ColumnName="Archive" />
+                <ScalarProperty Name="DeclineReason" ColumnName="DeclineReason" />
+                <ScalarProperty Name="ExpectedDeliveryDate" ColumnName="ExpectedDeliveryDate" />
+                <ScalarProperty Name="ReceivedDate" ColumnName="ReceivedDate" />
+                <ScalarProperty Name="ReqnOverallStatus" ColumnName="ReqnOverallStatus" />
+                <ScalarProperty Name="ReqnStatusDesc" ColumnName="ReqnStatusDesc" />
+                <ScalarProperty Name="LinkValid" ColumnName="LinkValid" />
+                <ScalarProperty Name="WebLink" ColumnName="WebLink" />
+                <ScalarProperty Name="CanceledDateTime" ColumnName="CanceledDateTime" />
+                <ScalarProperty Name="CanceledBy" ColumnName="CanceledBy" />
+                <ScalarProperty Name="Canceled" ColumnName="Canceled" />
+                <ScalarProperty Name="Approved2DateTime" ColumnName="Approved2DateTime" />
+                <ScalarProperty Name="Approved2By" ColumnName="Approved2By" />
+                <ScalarProperty Name="Approved2" ColumnName="Approved2" />
+                <ScalarProperty Name="Holder" ColumnName="Holder" />
+                <ScalarProperty Name="JobNo" ColumnName="JobNo" />
+                <ScalarProperty Name="DueDate" ColumnName="DueDate" />
+                <ScalarProperty Name="Flag" ColumnName="Flag" />
+                <ScalarProperty Name="LocalValue" ColumnName="LocalValue" />
+                <ScalarProperty Name="Currency" ColumnName="Currency" />
+                <ScalarProperty Name="LinkFiles" ColumnName="LinkFiles" />
+                <ScalarProperty Name="Company" ColumnName="Company" />
+                <ScalarProperty Name="DeclineTime" ColumnName="DeclineTime" />
+                <ScalarProperty Name="DeclineBy" ColumnName="DeclineBy" />
+                <ScalarProperty Name="Decline" ColumnName="Decline" />
+                <ScalarProperty Name="Routed" ColumnName="Routed" />
+                <ScalarProperty Name="AuthorisedDate" ColumnName="AuthorisedDate" />
+                <ScalarProperty Name="AuthorisedBy" ColumnName="AuthorisedBy" />
+                <ScalarProperty Name="Authorised" ColumnName="Authorised" />
+                <ScalarProperty Name="OrderMasterID" ColumnName="OrderMasterID" />
+                <ScalarProperty Name="LastUpdateDateTime" ColumnName="LastUpdateDateTime" />
+                <ScalarProperty Name="LastUpdateUser" ColumnName="LastUpdateUser" />
+                <ScalarProperty Name="CreationUser" ColumnName="CreationUser" />
+                <ScalarProperty Name="CreationDateTime" ColumnName="CreationDateTime" />
+                <ScalarProperty Name="ReqnDate" ColumnName="ReqnDate" />
+                <ScalarProperty Name="LineDiscValue" ColumnName="LineDiscValue" />
+                <ScalarProperty Name="LineDiscPercent" ColumnName="LineDiscPercent" />
+                <ScalarProperty Name="Taxable" ColumnName="Taxable" />
+                <ScalarProperty Name="PurchaseOrderLine" ColumnName="PurchaseOrderLine" />
+                <ScalarProperty Name="PurchaseOrder" ColumnName="PurchaseOrder" />
+                <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="ReqnStatus" ColumnName="ReqnStatus" />
+                <ScalarProperty Name="Buyer" ColumnName="Buyer" />
+                <ScalarProperty Name="RouteTo" ColumnName="RouteTo" />
+                <ScalarProperty Name="ApprovedDate" ColumnName="ApprovedDate" />
+                <ScalarProperty Name="ApprovedBy" ColumnName="ApprovedBy" />
+                <ScalarProperty Name="Approved" ColumnName="Approved" />
+                <ScalarProperty Name="ReqnReason" ColumnName="ReqnReason" />
+                <ScalarProperty Name="TotalPrice" ColumnName="TotalPrice" />
+                <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+                <ScalarProperty Name="Qty" ColumnName="Qty" />
+                <ScalarProperty Name="OrderUom" ColumnName="OrderUom" />
+                <ScalarProperty Name="StockCode" ColumnName="StockCode" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+                <ScalarProperty Name="Supplier" ColumnName="Supplier" />
+                <ScalarProperty Name="Originator" ColumnName="Originator" />
+                <ScalarProperty Name="Line" ColumnName="Line" />
+                <ScalarProperty Name="Requisition" ColumnName="Requisition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_Remainder">
+            <EntityTypeMapping TypeName="PSLIModel.vw_Remainder">
+              <MappingFragment StoreEntitySet="vw_Remainder">
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="WebLink" ColumnName="WebLink" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
